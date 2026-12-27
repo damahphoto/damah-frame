@@ -59,6 +59,81 @@
   #editorScreen .workbench{flex-direction:row}
   #editorScreen .preview-column{flex:0 0 46%}
 }
+
+.mobile-only{display:none!important}
+.editor-actions{display:flex;align-items:center;gap:6px}
+@media(max-width:920px){
+  body.editor-active .app-header,body.editor-active .bottom-nav{display:none}
+  #editorScreen.active{padding:0 9px max(5px,env(safe-area-inset-bottom));background:var(--bg)}
+  #editorScreen .mobile-only{display:revert!important}
+  #editorScreen .desktop-only,#editorScreen .editor-heading-desktop{display:none!important}
+  #editorScreen .editor-heading{display:flex;gap:6px;min-height:46px;margin:0;padding:4px 0;position:relative;z-index:2}
+  #editorScreen .mobile-brand{font:600 17px/1 Georgia,serif;letter-spacing:-.6px;white-space:nowrap;flex:1}
+  #editorScreen .mobile-brand span{color:var(--accent)}
+  #editorScreen .editor-heading .btn{font-size:12px;min-height:38px;padding:8px 10px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+  #editorScreen .save-menu{position:relative}
+  #editorScreen .save-menu summary{list-style:none;cursor:pointer}
+  #editorScreen .save-menu summary::-webkit-details-marker{display:none}
+  #editorScreen .save-popover{position:absolute;right:0;top:calc(100% + 5px);min-width:130px;display:grid;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px;box-shadow:var(--shadow);z-index:5}
+  #editorScreen .workbench{gap:4px}
+  #editorScreen .preview-column{flex:1 1 0;min-height:0}
+  #editorScreen .preview-head{margin:0 2px 3px;font-size:11px}
+  #editorScreen .canvas-stage{padding:2px;min-height:0;border-radius:9px;background:#eae7e3}
+  #editorScreen .canvas-stage #previewCanvas{max-height:100%;max-width:100%;width:auto;height:auto;box-shadow:0 2px 8px #0002}
+  #editorScreen .preview-column .hint,#editorScreen .export-row,#editorScreen .export-hint{display:none}
+  #editorScreen .controls-column{flex:0 0 clamp(155px,31dvh,205px);min-height:0;max-height:45%;overflow:hidden;gap:3px}
+  #editorScreen .zoom-toolbar{border-radius:9px;grid-template-columns:auto minmax(0,1fr) auto;padding:3px 7px;margin:0;column-gap:7px}
+  #editorScreen .zoom-toolbar .range-title{grid-column:auto;display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}
+  #editorScreen .zoom-toolbar .range-title span{font-size:0}
+  #editorScreen .zoom-toolbar .range-title span::after{content:'확대';font-size:12px}
+  #editorScreen .zoom-toolbar .btn{padding:6px 8px;min-height:34px}
+  #editorScreen .zoom-toolbar input[type=range]{margin:0;height:32px}
+  #editorScreen .controls-scroll{order:1;flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+  #editorScreen .editor-tabs{order:2;margin:0;padding:3px;border-radius:11px;min-height:42px}
+  #editorScreen .editor-tab{min-height:38px;font-size:13px;padding:7px 1px}
+  #editorScreen .control-panel{border:0;background:transparent;box-shadow:none;padding:0 2px;border-radius:0}
+  #editorScreen .control-panel .panel-title,#editorScreen .control-panel .panel-desc,#editorScreen .control-panel .tip,#editorScreen .control-divider,#editorScreen .info-photo-status{display:none}
+  #editorScreen .tool-group{display:none}
+  #editorScreen .tool-group.active{display:block}
+  #editorScreen .tool-subtabs{display:flex!important;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 0 3px;white-space:nowrap}
+  #editorScreen .tool-subtabs button{font:inherit;font-size:12px;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:32px;flex:none}
+  #editorScreen .tool-subtabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  #editorScreen .photo-slot-list,#editorScreen .layout-grid,#editorScreen .chip-grid{display:flex;overflow-x:auto;gap:5px;scrollbar-width:none;padding:3px 0}
+  #editorScreen .photo-slot{flex:0 0 55px;display:flex;flex-direction:column;gap:1px;padding:3px;border-radius:8px;text-align:center;min-height:48px}
+  #editorScreen .photo-slot.active{padding:2px}
+  #editorScreen .photo-slot .slot-thumb{width:32px;height:32px;flex:none}
+  #editorScreen .photo-slot .slot-text small{display:none}
+  #editorScreen .photo-slot .slot-text b{font-size:0}
+  #editorScreen .photo-slot .slot-text b::first-letter{font-size:12px}
+  #editorScreen .photo-slot .slot-text{display:none}
+  #editorScreen .photo-slot .slot-index{font-size:10px;line-height:1.15}
+  #editorScreen .layout-choice,#editorScreen .frame-choice{flex:0 0 65px;padding:5px 3px;font-size:11px;min-height:55px;gap:3px}
+  #editorScreen .layout-mini{width:35px;height:25px}
+  #editorScreen .frame-swatch{width:32px;height:30px}
+  #editorScreen #photosPanel.active{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}
+  #editorScreen #photoSlots{grid-column:1/-1}
+  #editorScreen #photosPanel .button-grid{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  #editorScreen #photosPanel .btn{padding:6px 10px;min-height:36px;margin:0;font-size:12px}
+  #editorScreen .field-label,#editorScreen .range-title{margin:3px 0;font-size:12px}
+  #editorScreen .field-input,#editorScreen .field-select{min-height:35px;padding:6px 8px;font-size:16px;margin:0}
+  #editorScreen .tool-group input[type=range]{margin:2px 0;height:24px}
+  #editorScreen .tool-group .upload-row{padding:7px;margin:2px 0;min-height:35px;font-size:12px}
+  #editorScreen .tool-group .text-button{font-size:12px;margin:2px 0;padding:5px;min-height:28px}
+  #editorScreen .tool-group .field-grid{gap:6px}
+  #editorScreen .tool-group[data-tool=title].active{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}
+  #editorScreen .tool-group[data-tool=title] label:nth-of-type(1){grid-row:1;grid-column:1}
+  #editorScreen .tool-group[data-tool=title] label:nth-of-type(2){grid-row:1;grid-column:2}
+  #editorScreen .tool-group[data-tool=title] input:nth-of-type(1){grid-row:2;grid-column:1}
+  #editorScreen .tool-group[data-tool=title] input:nth-of-type(2){grid-row:2;grid-column:2}
+  #editorScreen .tool-group[data-tool=visibility] .toggle-row{padding:3px 5px;min-height:28px;margin:0;font-size:12px}
+}
+@media(max-width:920px) and (max-height:520px){
+  #editorScreen .editor-heading{display:flex}
+  #editorScreen .workbench{flex-direction:row}
+  #editorScreen .preview-column{flex:1 1 0}
+  #editorScreen .controls-column{flex:0 0 46%;max-height:100%;align-self:stretch}
+  #editorScreen .controls-scroll{flex:1;max-height:none}
+}
 </style>
   <script>
 (() => {
@@ -132,7 +207,7 @@
   function renderPhotoSlots(){
     $('photoSlots').innerHTML=Array.from({length:slotCount()},(_,i)=>{
       const ph=state.photos[i];const name=ph?.name || '여기를 눌러 사진을 추가해 주세요';
-      return `<button type="button" class="photo-slot ${i===state.selected?'active':''}" data-slot="${i}"><span class="slot-thumb">${ph?`<img alt="" src="${ph.thumb}" />`:'+'}</span><span class="slot-text"><b>${i+1}번 사진 ${i===state.selected?'· 선택됨':''}</b><small>${escapeHTML(name)}</small></span></button>`;
+      return `<button type="button" class="photo-slot ${i===state.selected?'active':''}" data-slot="${i}" aria-label="${i+1}번 사진 선택"><span class="slot-thumb">${ph?`<img alt="" src="${ph.thumb}" />`:'+'}</span><span class="mobile-only slot-index">${i+1}번</span><span class="slot-text"><b>${i+1}번 사진 ${i===state.selected?'· 선택됨':''}</b><small>${escapeHTML(name)}</small></span></button>`;
     }).join('');
     document.querySelectorAll('.photo-slot').forEach(b=>b.addEventListener('click',()=>selectSlot(Number(b.dataset.slot))));
   }
@@ -427,7 +502,26 @@
     }catch(e){console.error(e);$('exportStatus').textContent='저장하지 못했습니다. 다른 브라우저나 조금 더 작은 이미지를 사용해 주세요.';toast('저장에 실패했습니다.');}
   }
 
+  function wireToolGroups(){
+    document.querySelectorAll('.control-panel .tool-subtabs').forEach(bar=>{
+      const groups=Array.from(bar.parentElement.querySelectorAll(':scope > .tool-group'));
+      const show=idx=>{
+        groups.forEach((g,i)=>g.classList.toggle('active',i===idx));
+        Array.from(bar.children).forEach((b,i)=>{b.classList.toggle('active',i===idx);b.setAttribute('aria-pressed',String(i===idx));});
+      };
+      groups.forEach((g,i)=>{
+        const b=document.createElement('button');b.type='button';b.textContent=g.dataset.toolLabel;
+        b.addEventListener('click',()=>show(i));bar.appendChild(b);
+      });
+      show(0);
+    });
+  }
   function wire(){
+    wireToolGroups();
+    $('mobileHome').onclick=()=>showScreen('home');
+    $('mobileJpg').onclick=()=>{$('mobileSaveMenu').open=false;saveImage('jpg');};
+    $('mobilePng').onclick=()=>{$('mobileSaveMenu').open=false;saveImage('png');};
+
     $('startButton').onclick=()=>{$('photoFilesInput').click();};
     $('trySampleButton').onclick=()=>selectPanel('photos');
     $('planEditButton').onclick=()=>selectPanel('photos');
@@ -490,7 +584,7 @@
     </section>
 
     <section class="screen" id="editorScreen" aria-label="사진 편집기">
-      <div class="editor-heading"><div><div class="eyebrow compact">YOUR FRAME STUDIO</div><h2>사진 편집기</h2></div><button type="button" class="btn mini outline" id="resetButton">처음으로</button></div>
+      <div class="editor-heading"><div class="editor-heading-desktop"><div class="eyebrow compact">YOUR FRAME STUDIO</div><h2>사진 편집기</h2></div><button type="button" class="btn mini outline mobile-only" id="mobileHome">홈</button><div class="mobile-only mobile-brand">DAMAH<span>·</span>FRAME</div><div class="editor-actions"><button type="button" class="btn mini outline" id="resetButton">초기화</button><details class="mobile-only save-menu" id="mobileSaveMenu"><summary class="btn mini primary">저장</summary><div class="save-popover"><button type="button" class="btn outline" id="mobileJpg">JPG 저장</button><button type="button" class="btn primary" id="mobilePng">PNG 저장</button></div></details></div></div>
       <div class="workbench">
         <div class="preview-column">
           <div class="preview-head"><span>실시간 미리보기</span><span id="selectedSlotText">1번 사진 선택</span></div>
@@ -503,7 +597,7 @@
           <div class="zoom-toolbar" aria-label="선택한 사진 구도 조절">
             <label class="range-title" for="zoomControl"><span>선택한 사진 확대</span><output id="zoomValue">100%</output></label>
             <input id="zoomControl" type="range" min="100" max="250" value="100" />
-            <button class="btn mini subtle" type="button" id="centerPhotoButton">구도 가운데로 되돌리기</button>
+            <button class="btn mini subtle" type="button" id="centerPhotoButton"><span class="desktop-only">구도 가운데로 되돌리기</span><span class="mobile-only">초기화</span></button>
           </div>
           <div class="editor-tabs" role="tablist" aria-label="편집 메뉴">
             <button class="editor-tab active" type="button" data-panel="photos" role="tab" aria-selected="true">사진</button>
@@ -516,47 +610,73 @@
             <div class="panel-title">사진 불러오기 <span class="panel-count">최대 6장</span></div>
             <p class="panel-desc">여러 장을 동시에 추가할 수 있습니다. 현재 선택한 칸을 다른 사진으로 교체할 수도 있습니다.</p>
             <div class="photo-slot-list" id="photoSlots"></div>
-            <div class="button-grid"><button class="btn primary" type="button" id="addPhotosButton">+ 사진 여러 장 추가</button><button class="btn outline" type="button" id="replacePhotoButton">선택한 사진 교체</button></div>
-            <button class="btn text-button" type="button" id="clearSlotButton">선택한 칸의 사진 삭제</button>
+            <div class="button-grid"><button class="btn primary" type="button" id="addPhotosButton"><span class="desktop-only">+ 사진 여러 장 추가</span><span class="mobile-only">+ 추가</span></button><button class="btn outline" type="button" id="replacePhotoButton"><span class="desktop-only">선택한 사진 교체</span><span class="mobile-only">교체</span></button></div>
+            <button class="btn text-button" type="button" id="clearSlotButton"><span class="desktop-only">선택한 칸의 사진 삭제</span><span class="mobile-only">삭제</span></button>
           </section>
           <section class="control-panel" id="layoutPanel" aria-label="콜라주 설정">
+<div class="mobile-only tool-subtabs" role="group" aria-label="세부 편집 메뉴"></div>
             <div class="panel-title">콜라주 레이아웃</div>
             <p class="panel-desc">레이아웃을 선택한 후 각 칸에 사진을 넣어보세요. 칸마다 구도를 따로 조정할 수 있습니다.</p>
+<div class="tool-group" data-tool="layouts" data-tool-label="배치">
             <div class="layout-grid" id="layoutGrid"></div>
+</div>
+<div class="tool-group" data-tool="ratio" data-tool-label="비율">
             <label class="field-label" for="ratioSelect">완성 이미지 비율</label>
             <select id="ratioSelect" class="field-select"><option value="4:5">4:5 · 인스타그램 피드</option><option value="2:3">2:3 · 4×6 인화</option><option value="3:4">3:4 · 클래식 세로</option><option value="1:1">1:1 · 정사각형</option><option value="9:16">9:16 · 스토리</option></select>
+</div>
+<div class="tool-group" data-tool="spacing" data-tool-label="간격·모서리">
             <label class="range-title" for="gapControl"><span>사진 사이 간격</span><output id="gapValue">12px</output></label><input type="range" id="gapControl" min="0" max="34" value="12" />
             <label class="range-title" for="roundControl"><span>사진 모서리</span><output id="roundValue">2px</output></label><input type="range" id="roundControl" min="0" max="30" value="2" />
+</div>
             <div class="tip">사진이 부족한 칸은 저장 파일에 빈 칸으로 남습니다. 사진을 추가하면 자동으로 채워집니다.</div>
           </section>
           <section class="control-panel" id="stylePanel" aria-label="프레임과 배경 꾸미기">
+<div class="mobile-only tool-subtabs" role="group" aria-label="세부 편집 메뉴"></div>
             <div class="panel-title">기본 프레임</div>
+<div class="tool-group" data-tool="frames" data-tool-label="프레임">
             <div class="chip-grid" id="frameChoices"></div>
+</div>
+<div class="tool-group" data-tool="padding" data-tool-label="여백">
             <label class="range-title" for="paddingControl"><span>프레임 여백</span><output id="paddingValue">7%</output></label><input type="range" id="paddingControl" min="0" max="15" value="7" />
+</div>
             <div class="control-divider"></div>
+<div class="tool-group" data-tool="background" data-tool-label="배경">
             <!-- 기본 배경 프리셋은 숨기고, 사용자 이미지 배경만 제공합니다. -->
             <div class="background-grid" id="backgroundChoices" hidden style="display:none"></div>
             <label class="upload-row">내 사진을 배경으로 불러오기 <span>+ 선택</span><input id="backgroundFileInput" type="file" accept="image/*" hidden /></label>
             <button class="btn text-button" type="button" id="clearBackgroundButton">불러온 배경 삭제</button>
+</div>
             <div class="control-divider"></div>
             <div class="panel-title">내 프레임 이미지를 배경으로 불러오기</div>
             <p class="panel-desc">불러온 PNG·JPG 이미지는 모든 사진과 글자 뒤에 배경으로 배치됩니다. 사진 위를 덮지 않습니다.</p>
+<div class="tool-group" data-tool="overlay" data-tool-label="내 프레임">
             <label class="upload-row">배경 프레임 이미지 불러오기 <span>+ 선택</span><input id="overlayFileInput" type="file" accept="image/*" hidden /></label>
+            <button class="btn text-button" type="button" id="clearOverlayButton">불러온 프레임 삭제</button>
+</div>
+<div class="tool-group" data-tool="overlay-settings" data-tool-label="프레임 조절">
             <label class="range-title" for="overlayOpacity"><span>프레임 이미지 투명도</span><output id="overlayOpacityValue">100%</output></label><input type="range" id="overlayOpacity" min="0" max="100" value="100" />
             <label class="field-label" for="overlayFit">겹치는 방식</label><select id="overlayFit" class="field-select"><option value="stretch">전체 프레임에 맞춤</option><option value="contain">비율 유지 · 전체 표시</option><option value="cover">비율 유지 · 채우기</option></select>
-            <button class="btn text-button" type="button" id="clearOverlayButton">불러온 프레임 삭제</button>
+</div>
+
             <div class="control-divider"></div>
             <div class="panel-title">이미지 장식</div>
             <p class="panel-desc">스티커처럼 사진 위에 이미지를 얹을 수 있습니다. 미리보기에서 직접 끌어 위치를 바꿔보세요.</p>
+<div class="tool-group" data-tool="sticker" data-tool-label="장식">
             <label class="upload-row">장식 이미지 불러오기 <span>+ 선택</span><input id="stickerFileInput" type="file" accept="image/*" hidden /></label>
             <label class="range-title" for="stickerSize"><span>장식 크기</span><output id="stickerSizeValue">22%</output></label><input type="range" id="stickerSize" min="8" max="65" value="22" />
             <button class="btn text-button" type="button" id="clearStickerButton">장식 이미지 삭제</button>
+</div>
           </section>
           <section class="control-panel" id="infoPanel" aria-label="사진 정보 설정">
+<div class="mobile-only tool-subtabs" role="group" aria-label="세부 편집 메뉴"></div>
             <div class="panel-title">사진 정보와 문구</div>
             <p class="panel-desc">JPG에 촬영 정보(EXIF)가 있으면 자동으로 채워집니다. 정보가 없는 사진도 직접 입력할 수 있습니다.</p>
             <div class="info-photo-status" id="exifStatus">현재 선택한 사진에 촬영 정보가 없습니다.</div>
+<div class="tool-group" data-tool="title" data-tool-label="문구">
             <label class="field-label" for="titleInput">작품 제목 / 한 줄 문구</label><input id="titleInput" class="field-input" maxlength="60" placeholder="예: 봄의 산책" />
+            <label class="field-label" for="locationInput">장소 · 부제</label><input id="locationInput" class="field-input" maxlength="60" placeholder="예: 서울, 2026" />
+</div>
+<div class="tool-group" data-tool="font" data-tool-label="글씨체">
             <label class="field-label" for="fontFamilySelect">글씨체 선택</label>
             <select id="fontFamilySelect" class="field-select">
               <option value="system-ui">기본 글씨체 (기존 디자인)</option>
@@ -566,14 +686,23 @@
               <option value="Gowun Batang">고운 바탕 · 감성적인 바탕체</option>
               <option value="Nanum Myeongjo">나눔 명조 · 작품형</option>
             </select>
-            <label class="field-label" for="locationInput">장소 · 부제</label><input id="locationInput" class="field-input" maxlength="60" placeholder="예: 서울, 2026" />
+
+</div>
+<div class="tool-group" data-tool="date-camera" data-tool-label="날짜·기종">
             <div class="field-grid"><div><label class="field-label" for="dateInput">촬영 일시</label><input id="dateInput" class="field-input" placeholder="2026.04.18 14:30" /></div><div><label class="field-label" for="cameraInput">카메라</label><input id="cameraInput" class="field-input" placeholder="Canon EOS R5" /></div></div>
+</div>
+<div class="tool-group" data-tool="lens" data-tool-label="렌즈">
             <label class="field-label" for="lensInput">렌즈</label><input id="lensInput" class="field-input" placeholder="예: RF 24-105mm F2.8" />
-            <div class="field-grid"><div><label class="field-label" for="fnumberInput">조리개</label><input id="fnumberInput" class="field-input" placeholder="f/2.8" /></div><div><label class="field-label" for="shutterInput">셔터속도</label><input id="shutterInput" class="field-input" placeholder="1/250s" /></div><div><label class="field-label" for="isoInput">ISO</label><input id="isoInput" class="field-input" placeholder="ISO 200" /></div><div><label class="field-label" for="focalInput">초점거리</label><input id="focalInput" class="field-input" placeholder="50mm" /></div></div>
+</div>
+<div class="tool-group" data-tool="exposure" data-tool-label="촬영 설정">
+            <div class="field-grid"><div><label class="field-label" for="fnumberInput">조리개</label><input id="fnumberInput" class="field-input" placeholder="f/2.8" /></div><div><label class="field-label" for="shutterInput">셔터속도</label><input id="shutterInput" class="field-input" placeholder="1/250s" /></div></div></div><div class="tool-group" data-tool="iso-focal" data-tool-label="ISO·초점거리"><div class="field-grid"><div><label class="field-label" for="isoInput">ISO</label><input id="isoInput" class="field-input" placeholder="ISO 200" /></div><div><label class="field-label" for="focalInput">초점거리</label><input id="focalInput" class="field-input" placeholder="50mm" /></div></div>
+</div>
             <div class="control-divider"></div>
+<div class="tool-group" data-tool="visibility" data-tool-label="표시 여부">
             <label class="toggle-row"><input type="checkbox" id="showTitle" checked /><span>제목과 장소 표시</span></label>
             <label class="toggle-row"><input type="checkbox" id="showExif" checked /><span>카메라 · 촬영 설정 표시</span></label>
             <label class="toggle-row"><input type="checkbox" id="showDate" checked /><span>촬영 날짜 표시</span></label>
+</div>
             <p class="tip">콜라주에서는 선택한 칸의 촬영 정보가 하단에 표시됩니다. GPS 위치정보는 자동으로 가져오지 않습니다.</p>
           </section>
           </div>
