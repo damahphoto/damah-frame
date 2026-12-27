@@ -1,4 +1,4 @@
-const CACHE='damah-frame-pwa-v1';
+const CACHE='damah-frame-pwa-v2';
 const APP=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(APP)).then(()=>self.skipWaiting()));
